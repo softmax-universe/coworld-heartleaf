@@ -8,10 +8,10 @@ Investigated 2026-09-08, live reads at approximately 18:34 UTC. Source: freshly 
 
 James's recollection is consistent with the history. Two changes explain the present limitation:
 
-1. **2026-05-20 UTC:** [PR 13720](https://app.graphite.dev/github/pr/Metta-AI/metta/13720), commit `ddb82475de04d774d5ee2588ad5fafbdc15e7043`, removed internal `POST /v2/leagues`. That endpoint accepted `public` and `hidden`, created a nonseeded league, and was team-only. Creation helpers moved to test support.
-2. **2026-08-01 UTC (July 31 Pacific):** [PR 18757](https://app.graphite.dev/github/pr/Metta-AI/metta/18757), commit `cb17a91a93805cd24572e78a82e1e3d21df44d2a`, made seed reconciliation restore `public` and `hidden` unconditionally. Previously those corrections ran only when the seed itself requested `hidden=true`. Consequently, making an ordinary seeded league private through its visibility endpoint used to persist; now reconciliation restores the template. The PR explicitly treated private drift and disappearing public leagues as bugs.
+1. **2026-05-20 UTC:** [PR 13720](https://github.com/softmax-universe/softmax/pull/13720), commit `ddb82475de04d774d5ee2588ad5fafbdc15e7043`, removed internal `POST /v2/leagues`. That endpoint accepted `public` and `hidden`, created a nonseeded league, and was team-only. Creation helpers moved to test support.
+2. **2026-08-01 UTC (July 31 Pacific):** [PR 18757](https://github.com/softmax-universe/softmax/pull/18757), commit `cb17a91a93805cd24572e78a82e1e3d21df44d2a`, made seed reconciliation restore `public` and `hidden` unconditionally. Previously those corrections ran only when the seed itself requested `hidden=true`. Consequently, making an ordinary seeded league private through its visibility endpoint used to persist; now reconciliation restores the template. The PR explicitly treated private drift and disappearing public leagues as bugs.
 
-This was not removal of all privacy functionality: [PR 20883](https://app.graphite.dev/github/pr/Metta-AI/metta/20883), commit `6567322eca`, added access for granted owners of private leagues on **2026-09-02 UTC**.
+This was not removal of all privacy functionality: [PR 20883](https://github.com/softmax-universe/softmax/pull/20883), commit `6567322eca`, added access for granted owners of private leagues on **2026-09-02 UTC**.
 
 ## Current source evidence
 
